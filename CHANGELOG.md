@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.6.0 — 2026-11-29
+
+Default model-invoked daily check after task confirmation; verified notice at completion, no hooks setup required. Quiet failures, rolling-day shared throttling, unchanged subscription strategies, optional background reminders preserved. See docs/releases/v1.6.0.md.
+
 ## v1.5.0 — 2026-11-24
 
 Native four-choice installation, Plus / Pro 100 / Pro 200 / Pro 500 strategies, new tier-preserving packages, official model recheck (latest verified GPT-6.2). Legacy updater compatibility retained. See docs/releases/v1.5.0.md.

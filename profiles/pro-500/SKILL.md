@@ -7,7 +7,7 @@ metadata:
 
 # Model Router — ChatGPT Pro 500
 
-Catalog and price review: 2026-11-24; package release v1.5.0.
+Catalog and price review: 2026-11-24; package release v1.6.0.
 This is a project routing strategy for the named subscription, not an official OpenAI model-selection policy.
 
 ## ChatGPT Pro 500 strategy
@@ -79,7 +79,7 @@ Map Low→轻, Medium→中, High→高, XHigh→极高, Max→最大, Ultra→�
 
 ## Updates are separate from publication
 
-Only verified local hook context may add one fourth routing line, in the same language: Chinese `更新：模型路由器已有新版（<版本>），输入“更新路由器”即可更新。`; English `Update: Model Router <version> is available. Send "update router" to update.` No notice on confirmation or execution turns; no model-tool network check before routing.
+Only verified local hook context may add one fourth routing line, in the same language: Chinese `更新：模型路由器已有新版（<版本>），输入“更新路由器”即可更新。`; English `Update: Model Router <version> is available. Send "update router" to update.` Optional hook notices are routing-only; the default confirmed-task checker may append its verified notice at task completion. No model-tool network check before routing.
 
 Standalone `更新路由器` / `update router` and `检查路由器更新` / `check router update` are maintenance, exempt from the routing gate, not confirmation to execute a pending task. Read [updating.md](references/updating.md) and use the installed helper. Notices never authorize installation.
 
@@ -87,3 +87,7 @@ Publishing a GitHub release or validating it does not authorize local installati
 
 ## Installation selection
 For installing from a repository URL, read [installation.md](references/installation.md). Ask for a native clickable subscription selection before mutating an unspecified installation. Existing same-profile updates retain their strategy.
+
+## Daily check after task confirmation
+
+After a valid confirmation for a pending substantive task (not on routing-only, meta, or standalone maintenance turns), run the installed `scripts/router-update.py confirmed-check --confirmed --language zh` (or `--language en`) using a currently available Python 3.10+ runtime; pass the actual `--codex-home` for a custom home. Resolve the runtime for this invocation, never a remembered versioned WindowsApps path. The helper reads its rolling 24-hour cache on repeated calls and attempts a release refresh only when due, including failure throttling. The `--confirmed` flag represents the user's task confirmation, not upgrade consent. Continue the task regardless of checker failure or unavailable runtime; do not install a runtime automatically. If a verified `notice` is returned, retain it for this turn and append it once at the END of the task response in the response language, never as an extra confirmation gate or before the task. Do not repeat a same-version notice already shown in this turn. Skipped/unavailable/current results add no notice; never treat an unavailable check as proof of being current. Checks never upgrade anything. This is model-invoked, not an OS schedule or background push; no tasks means no check. Honor an explicit opt-out from routine checks. It uses no background-hook approval, but ordinary tool/network approvals still apply. Read [updating.md](references/updating.md) only for maintenance or optional hook setup.

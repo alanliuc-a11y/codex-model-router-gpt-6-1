@@ -250,6 +250,43 @@ def available(data, current):
         return False
 
 
+def confirmed_check(root, home, confirmed=False, output_language="en"):
+    """Model-invoked check after task confirmation; never edits install or hooks."""
+    if not confirmed:
+        raise UpdateError("A confirmed task is required for a routine update check.")
+    if output_language not in ("zh", "en"):
+        raise UpdateError("Unsupported notice language.")
+    quiet_result = {"status": "unavailable", "notice": None, "update_available": False}
+    try:
+        manifest = load_package(root)
+        installed_root(root, home, manifest)
+        with lock(home / "cache/model-router/confirmed-check.lock"):
+            marker = home / "cache/model-router/confirmed-check.json"
+            now = time.time()
+            try:
+                previous = read_json(marker)
+                stamp = float(previous["attempted_at"])
+                if previous.get("repository") == REPO and 0 <= now - stamp < DAY:
+                    return {"status": "skipped", "notice": None, "update_available": False}
+            except (OSError, ValueError, KeyError, TypeError):
+                pass
+            # Claim before networking: failures and interrupted checks are throttled too.
+            write_json(marker, {"repository": REPO, "attempted_at": now})
+            data = refresh(home)  # Reuse the shared cache; never bypass its daily limit.
+            newer = data.get("status") == "ok" and available(data, manifest["version"])
+            result = {"status": data.get("status", "unavailable"), "notice": None,
+                      "installed": manifest["version"], "update_available": newer}
+            if newer:
+                value = data["latest"]["version"]
+                result.update(latest=value, notice=(
+                    f"更新：模型路由器已有新版（{value}），输入“更新路由器”即可更新。"
+                    if output_language == "zh" else
+                    f'Update: Model Router {value} is available. Send "update router" to update.'))
+            return result
+    except Exception:
+        return quiet_result  # Offline, permissions or lock contention never stop user work.
+
+
 def language(prompt):
     chinese = len(re.findall(r"[\u3400-\u9fff]", prompt))
     words = re.findall(r"[A-Za-z]+", prompt)
@@ -444,11 +481,13 @@ def update(root, home, confirm=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["check", "hook", "refresh-hook", "enable-hooks", "disable-hooks", "update"])
+    parser.add_argument("command", choices=["check", "confirmed-check", "hook", "refresh-hook", "enable-hooks", "disable-hooks", "update"])
     parser.add_argument("--codex-home")
     parser.add_argument("--owner", default=OWNER)
     parser.add_argument("--force", action="store_true", help="Explicit manual check, bypassing the daily cache")
     parser.add_argument("--confirm", action="store_true", help="User explicitly authorized this update")
+    parser.add_argument("--confirmed", action="store_true", help="A pending task was explicitly confirmed")
+    parser.add_argument("--language", choices=["zh", "en"], default="en")
     args = parser.parse_args()
     quiet = args.command in ("hook", "refresh-hook")
     try:
@@ -456,6 +495,10 @@ def main():
         home = managed_home(args.codex_home)
         if quiet:
             hook(root, home, args.command == "refresh-hook")
+            return 0
+        if args.command == "confirmed-check":
+            result = confirmed_check(root, home, args.confirmed, args.language)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         manifest = load_package(root)
         if args.command == "check":
