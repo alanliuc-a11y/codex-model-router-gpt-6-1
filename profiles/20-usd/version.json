@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "1.7.0",
-  "repository": "alanliuc-a11y/codex-model-router",
+  "repository": "alanliuc-a11y/codex-model-router-gpt-6-1",
   "profile": "model-router-20",
   "source_path": "profiles/20-usd",
   "files": {

@@ -1,5 +1,7 @@
 # Codex Model Router
 
+> This repository serves existing installations that still check the former address. For a new installation, use the [official repository](https://github.com/alanliuc-a11y/codex-model-router). When Codex shows the update reminder, send `update router`. The v1.7.0 compatibility package preserves the installed subscription profile and switches subsequent update checks to the official repository.
+
 **English** | [Chinese guide](README.zh-CN.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-7c3aed.svg)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/alanliuc-a11y/codex-model-router?display_name=tag&color=06b6d4)](https://github.com/alanliuc-a11y/codex-model-router/releases)

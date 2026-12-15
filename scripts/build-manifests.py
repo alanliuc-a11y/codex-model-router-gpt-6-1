@@ -12,7 +12,9 @@ FILES = ["SKILL.md", "GLOBAL-ROUTING.md", "agents/openai.yaml",
 
 def build(root, profile, path):
     manifest = {"schema": 1, "version": "1.7.0",
-                "repository": "alanliuc-a11y/codex-model-router",
+                # Older update clients validate the archive against the former slug.
+                # The packaged updater itself checks the canonical repository.
+                "repository": "alanliuc-a11y/codex-model-router-gpt-6-1",
                 "profile": profile, "source_path": path,
                 "files": {name: hashlib.sha256((root / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
                           for name in FILES}}

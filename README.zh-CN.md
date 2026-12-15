@@ -1,5 +1,7 @@
 # Codex 模型路由器｜Codex Model Router
 
+> 此仓库为仍使用旧地址的安装提供更新。新用户请前往[正式仓库](https://github.com/alanliuc-a11y/codex-model-router)。在 Codex 对话中看到更新提醒时，复制并发送「更新路由器」。更新会备份旧版、保留当前订阅档位，后续从正式仓库检查更新。
+
 [英文说明](README.md) | **中文说明**
 
 [![许可证：MIT](https://img.shields.io/badge/License-MIT-7c3aed.svg)](LICENSE) [![最新版本](https://img.shields.io/github/v/release/alanliuc-a11y/codex-model-router?display_name=tag&color=06b6d4)](https://github.com/alanliuc-a11y/codex-model-router/releases)
